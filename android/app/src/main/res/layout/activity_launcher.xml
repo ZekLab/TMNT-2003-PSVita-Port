@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:gravity="center">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TMNT 2003 PS Vita Port"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Texture Resolution (Optimization):"
+        android:textSize="14sp"/>
+
+    <Spinner
+        android:id="@+id/texture_res_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Graphics Settings (Optimization):"
+        android:textSize="14sp"/>
+
+    <Spinner
+        android:id="@+id/graphics_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Aspect Ratio:"
+        android:textSize="14sp"/>
+
+    <Spinner
+        android:id="@+id/aspect_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/file_picker_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Select Game Files (TMNT_EN.EXE, TMNT.DAT, etc.)"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/launch_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Launch Game"
+        android:backgroundTint="#2E7D32"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Editable Control Overlay (Turtle Ninja Style) -->
+    <com.tmnt2003.psvita.port.ControlOverlayView
+        android:id="@+id/control_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="#11000000"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/status_text_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Select game files and customize controls to begin"
+        android:gravity="center"
+        android:textColor="#757575"/>
+
+</LinearLayout>
