@@ -2,6 +2,7 @@
 
 This file adapts the OpenGL backend (`rt/d3d9_gl.c`) for Android EGL/GLES2.
 It handles dynamic texture resolution scaling (TMNT_TEXTURE_RES) and widescreen adaptation.
+
 Includes MEGA OPTIMIZATION for low-end devices:
 - Texture downsampling (0.5x, 0.75x, 1.0x)
 - Simplified shaders for Performance mode

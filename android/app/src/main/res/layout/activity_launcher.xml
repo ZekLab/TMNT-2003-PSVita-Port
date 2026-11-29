@@ -3,7 +3,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+<<<<<<< HEAD
     android:padding="16dp"
+=======
+    android:padding="24dp"
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
     android:gravity="center">
 
     <TextView
@@ -12,50 +16,84 @@
         android:text="TMNT 2003 PS Vita Port"
         android:textSize="24sp"
         android:textStyle="bold"
+<<<<<<< HEAD
         android:layout_marginBottom="16dp"/>
+=======
+        android:layout_marginBottom="32dp"/>
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+<<<<<<< HEAD
         android:text="Texture Resolution (Optimization):"
         android:textSize="14sp"/>
+=======
+        android:text="Texture Resolution:"
+        android:textSize="16sp"/>
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
 
     <Spinner
         android:id="@+id/texture_res_spinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+<<<<<<< HEAD
         android:layout_marginBottom="8dp"/>
+=======
+        android:layout_marginBottom="16dp"/>
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+<<<<<<< HEAD
         android:text="Graphics Settings (Optimization):"
         android:textSize="14sp"/>
+=======
+        android:text="Graphics Settings:"
+        android:textSize="16sp"/>
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
 
     <Spinner
         android:id="@+id/graphics_spinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+<<<<<<< HEAD
         android:layout_marginBottom="8dp"/>
+=======
+        android:layout_marginBottom="16dp"/>
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Aspect Ratio:"
+<<<<<<< HEAD
         android:textSize="14sp"/>
+=======
+        android:textSize="16sp"/>
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
 
     <Spinner
         android:id="@+id/aspect_spinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+<<<<<<< HEAD
         android:layout_marginBottom="16dp"/>
+=======
+        android:layout_marginBottom="32dp"/>
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
 
     <Button
         android:id="@+id/file_picker_button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Select Game Files (TMNT_EN.EXE, TMNT.DAT, etc.)"
+<<<<<<< HEAD
         android:layout_marginBottom="8dp"/>
+=======
+        android:layout_marginBottom="16dp"/>
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
 
     <Button
         android:id="@+id/launch_button"
@@ -64,6 +102,7 @@
         android:text="Launch Game"
         android:backgroundTint="#2E7D32"
         android:textColor="#FFFFFF"
+<<<<<<< HEAD
         android:layout_marginBottom="16dp"/>
 
     <!-- Editable Control Overlay (Turtle Ninja Style) -->
@@ -73,12 +112,19 @@
         android:layout_height="200dp"
         android:background="#11000000"
         android:layout_marginBottom="16dp"/>
+=======
+        android:layout_marginBottom="32dp"/>
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
 
     <TextView
         android:id="@+id/status_text_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+<<<<<<< HEAD
         android:text="Select game files and customize controls to begin"
+=======
+        android:text="Select game files to begin"
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
         android:gravity="center"
         android:textColor="#757575"/>
 

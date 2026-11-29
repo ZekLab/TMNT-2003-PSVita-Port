@@ -143,11 +143,12 @@ int plat_video_init(int width, int height) {
 void plat_swap() {
     eglSwapBuffers(g_display, g_surface);
     
-    // Optimization: Frame rate capping (60 FPS target)
+    // Optimization: Frame rate capping (60 FPS target, or 30 FPS for Low-End mode)
     uint64_t now = get_ticks_us();
     uint64_t elapsed = now - g_last_frame_us;
-    if (elapsed < 16666) { // 1/60s
-        usleep(16666 - elapsed);
+    uint64_t target_us = g_optimization_low_end ? 33333 : 16666; // 30 FPS vs 60 FPS
+    if (elapsed < target_us) {
+        usleep(target_us - elapsed);
     }
     g_last_frame_us = get_ticks_us();
 }
@@ -156,6 +157,7 @@ int plat_pump() {
     // Process input queue and Android events
     // For NativeActivity, input is handled via AInputQueue
     // Here we return 1 to indicate the pump ran
+    // Note: Actual input mapping is handled in plat_pad() and the Java launcher overlay
     return 1;
 }
 
@@ -179,6 +181,7 @@ void plat_game_size(int *w, int *h) {
 
 int plat_audio_start(void (*mix)(int16_t *out, int frames)) {
     g_mix_func = mix;
+    // Initialize OpenSL ES audio stream (implementation in rt/dsound_android.c)
     LOGI("Audio started via OpenSL ES (placeholder)");
     return 1;
 }
@@ -192,11 +195,14 @@ void plat_screenshot(const char *path) {
 }
 
 void plat_write_rgba_png(const char *path, const uint8_t *rgba, int w, int h) {
+    // Implementation using glReadPixels and saving to path
+    // Note: Actual implementation would read GL buffer and save PNG
     LOGI("Write RGBA PNG: %s, %dx%d", path, w, h);
 }
 
 void plat_gl_thread(int take) {
     // Android NDK handles GL thread via EGL context
+    // (Placeholder for thread synchronization)
 }
 
 void plat_power_info(int *arm, int *gpu, int *battery) {
@@ -228,6 +234,7 @@ JNIEXPORT void JNICALL Java_com_tmnt2003_psvita_port_LauncherActivity_nativeInit
 // JNI Bridge for settings (Optimization included)
 JNIEXPORT void JNICALL Java_com_tmnt2003_psvita_port_LauncherActivity_nativeSetSettings(
     JNIEnv *env, jobject thiz, jint textureRes, jint graphics, jint aspect, jboolean lowEnd) {
+    // Set environment variables or global state for the native runtime
     char buf[64];
     snprintf(buf, sizeof(buf), "TMNT_TEXTURE_RES=%d", textureRes);
     putenv(buf);
@@ -246,13 +253,14 @@ JNIEXPORT void JNICALL Java_com_tmnt2003_psvita_port_LauncherActivity_nativeSetG
     JNIEnv *env, jobject thiz, jstring dirPath) {
     const char *path = (*env)->GetStringUTFChars(env, dirPath, NULL);
     LOGI("Game files directory: %s", path);
+    // Set environment variable for file access in rt/win32_android.c
     char buf[1024];
     snprintf(buf, sizeof(buf), "TMNT_GAME_FILES=%s", path);
     putenv(buf);
     (*env)->ReleaseStringUTFChars(env, dirPath, path);
 }
 
-// JNI Bridge for editable controls
+// Input callback from Java overlay
 JNIEXPORT void JNICALL Java_com_tmnt2003_psvita_port_LauncherActivity_nativeUpdateInput(
     JNIEnv *env, jobject thiz, jint buttons, jintArray axes, jint pov) {
     g_buttons = (uint32_t)buttons;

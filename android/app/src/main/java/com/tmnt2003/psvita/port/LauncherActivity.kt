@@ -7,7 +7,11 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
 import android.util.Log
+<<<<<<< HEAD
 import android.view.*
+=======
+import android.view.View
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
 import android.widget.*
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -20,11 +24,18 @@ class LauncherActivity : Activity() {
     private lateinit var filePickerButton: Button
     private lateinit var launchButton: Button
     private lateinit var statusTextView: TextView
+<<<<<<< HEAD
     private lateinit var controlOverlay: ControlOverlayView
 
     private val textureResOptions = arrayOf("Low (0.5x)", "Medium (0.75x)", "High (1.0x)", "Original (1.0x)")
     private val graphicsOptions = arrayOf("Performance (Fast)", "Cel-Shading (Quality)")
     private val aspectOptions = arrayOf("Widescreen", "4:3 (Bars)")
+=======
+
+    private val textureResOptions = arrayOf("Low", "Medium", "High", "Original")
+    private val graphicsOptions = arrayOf("Performance", "Cel-Shading")
+    private val aspectOptions = arrayOf("Widescreen", "4:3")
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
 
     private var selectedGameFilesDir: File? = null
 
@@ -44,7 +55,10 @@ class LauncherActivity : Activity() {
         filePickerButton = findViewById(R.id.file_picker_button)
         launchButton = findViewById(R.id.launch_button)
         statusTextView = findViewById(R.id.status_text_view)
+<<<<<<< HEAD
         controlOverlay = findViewById(R.id.control_overlay)
+=======
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
 
         // Setup Spinners
         textureResSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, textureResOptions)
@@ -63,6 +77,7 @@ class LauncherActivity : Activity() {
 
         // Check permissions
         checkPermissions()
+<<<<<<< HEAD
 
         // Enable editable control overlay
         controlOverlay.setOnControlChangedListener { buttons, axes, pov ->
@@ -71,6 +86,8 @@ class LauncherActivity : Activity() {
             Log.i("TMNT_Launcher", "Controls updated: buttons=$buttons, axes=$axes, pov=$pov")
             statusTextView.text = "Controls updated. Ready to launch."
         }
+=======
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
     }
 
     private fun pickGameFiles() {
@@ -102,10 +119,13 @@ class LauncherActivity : Activity() {
         intent.putExtra("ASPECT", aspectSpinner.selectedItemPosition) // 0=Widescreen, 1=4:3
         intent.putExtra("GAME_FILES_DIR", selectedGameFilesDir?.absolutePath)
 
+<<<<<<< HEAD
         // Optimization flag: Low-end mode if performance is selected
         val isPerformance = graphicsSpinner.selectedItemPosition == 0
         intent.putExtra("OPTIMIZATION_LOW_END", isPerformance)
 
+=======
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
         startActivity(intent)
     }
 
@@ -129,6 +149,7 @@ class LauncherActivity : Activity() {
         }
     }
 }
+<<<<<<< HEAD
 
 // Custom View for Editable On-Screen Controls (Turtle Ninja Style)
 class ControlOverlayView @JvmOverloads constructor(
@@ -239,3 +260,5 @@ class ControlOverlayView @JvmOverloads constructor(
         axes[1] = ((y / height) - 0.5f * 2000).toInt() // Y axis
     }
 }
+=======
+>>>>>>> origin/arena/bbae8122-tmnt-2003-psvita-port-androidf
